@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Golden Plate | Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffaf0;
+    color: #25201a;
+}
+
+:root {
+    --black: #17130f;
+    --gold: #d6a84b;
+    --cream: #fffaf0;
+}
+
+header {
+    background: var(--black);
+    padding: 20px 7%;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.navbar h1 {
+    color: white;
+    font-size: 25px;
+}
+
+.navbar h1 span {
+    color: var(--gold);
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.navbar ul a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar ul a:hover {
+    color: var(--gold);
+}
+
+.nav-btn {
+    background: var(--gold);
+    color: black;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: black;
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.second {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--gold);
+}
+
+.home {
+    min-height: 500px;
+    background:
+    linear-gradient(#0009, #0009),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.home-content p:first-child {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.home h2 {
+    font-size: 52px;
+    margin: 20px 0;
+}
+
+.home-content p {
+    line-height: 1.7;
+}
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    padding: 80px 9%;
+}
+
+.about-img,
+.about-content {
+    flex: 1;
+}
+
+.about-img img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.heading {
+    color: #b38429;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.about-content h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.about-content p:not(.heading) {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.menu {
+    background: #f1e8d8;
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2,
+.contact h2 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.section-title > p:last-child {
+    color: #666;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px #0001;
+    transition: .3s;
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.food-card h3 {
+    margin: 15px 0 10px;
+}
+
+.food-card p {
+    color: #777;
+}
+
+.food-card h4 {
+    color: #ad791d;
+    font-size: 21px;
+    margin: 12px;
+}
+
+.special {
+    background: var(--black);
+    color: white;
+    padding: 75px 15px;
+    text-align: center;
+}
+
+.special p:first-child {
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+.special h2 {
+    font-size: 35px;
+    margin: 20px 0;
+}
+
+.choose {
+    padding: 75px 8%;
+}
+
+.choose-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.choose-container div {
+    background: white;
+    padding: 30px 15px;
+    box-shadow: 0 4px 15px #0001;
+    border-radius: 10px;
+}
+
+.choose-container h3 {
+    margin-bottom: 15px;
+    color: #9b701f;
+}
+
+.choose-container p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.contact {
+    background: #f1e8d8;
+    text-align: center;
+    padding: 70px 8%;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.contact-container div {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 10px;
+}
+
+.contact-container h3 {
+    margin-bottom: 15px;
+    color: #a77b2a;
+}
+
+footer {
+    background: var(--black);
+    color: white;
+    text-align: center;
+    padding: 35px 15px 20px;
+}
+
+footer h2 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    margin: 22px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.copyright {
+    border-top: 1px solid #ffffff30;
+    padding-top: 18px;
+    margin-top: 20px;
+    color: #aaa;
+}
+
+@media(max-width: 850px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about {
+        flex-direction: column;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .home h2 {
+        font-size: 36px;
+    }
+
+    .menu-container,
+    .choose-container,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        padding: 50px 7%;
+    }
+
+    .about-img img {
+        height: 250px;
+    }
+}
+
+</style>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h1>THE GOLDEN <span>PLATE</span></h1>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#special">Special</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#contact" class="nav-btn">Book A Table</a>
+    </nav>
+</header>
+
+<section class="home" id="home">
+    <div class="home-content">
+        <p>WELCOME TO THE GOLDEN PLATE</p>
+        <h2>Experience The Taste<br>Of Royal Food</h2>
+        <p>Delicious food, excellent service and unforgettable moments.</p>
+        <a href="#menu" class="btn">Explore Menu</a>
+        <a href="#about" class="btn second">Discover More</a>
+    </div>
+</section>
+
+<section class="about" id="about">
+
+    <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Restaurant interior">
+    </div>
+
+    <div class="about-content">
+        <p class="heading">ABOUT OUR RESTAURANT</p>
+        <h2>We Serve Delicious Food With Royal Taste</h2>
+
+        <p>
+            Welcome to The Golden Plate, where great food
+            meets excellent hospitality. We provide a wonderful
+            dining experience with fresh ingredients, talented
+            chefs and delicious recipes.
+        </p>
+
+        <p>
+            From traditional Indian dishes to international
+            cuisines, every meal is prepared with love and care.
+        </p>
+
+        <a href="#menu" class="btn">Read More</a>
+    </div>
+
+</section>
+
+<section class="menu" id="menu">
+
+    <div class="section-title">
+        <p class="heading">OUR MENU</p>
+        <h2>Popular Dishes</h2>
+        <p>Discover our delicious and special food items.</p>
+    </div>
+
+    <div class="menu-container">
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger">
+            <h3>Cheese Burger</h3>
+            <p>Fresh burger with cheese and vegetables.</p>
+            <h4>₹149</h4>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Pizza">
+            <h3>Italian Pizza</h3>
+            <p>Delicious pizza with extra cheese.</p>
+            <h4>₹249</h4>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=500" alt="Biryani">
+            <h3>Chicken Biryani</h3>
+            <p>Traditional spicy chicken biryani.</p>
+            <h4>₹199</h4>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500" alt="Salad">
+            <h3>Fresh Salad</h3>
+            <p>Healthy salad with fresh vegetables.</p>
+            <h4>₹129</h4>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500" alt="Dessert">
+            <h3>Special Dessert</h3>
+            <p>Delicious sweet dessert.</p>
+            <h4>₹99</h4>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500" alt="Special Pizza">
+            <h3>Royal Pizza</h3>
+            <p>Special pizza with amazing toppings.</p>
+            <h4>₹299</h4>
+        </div>
+
+    </div>
+</section>
+
+<section class="special" id="special">
+    <p>LIMITED TIME OFFER</p>
+    <h2>Enjoy 25% OFF On Your First Order!</h2>
+    <p>Make your dining experience more special with us.</p>
+    <a href="#contact" class="btn">Book Your Table</a>
+</section>
+
+<section class="choose">
+    <div class="section-title">
+        <p class="heading">WHY CHOOSE US</p>
+        <h2>The Royal Experience</h2>
+    </div>
+
+    <div class="choose-container">
+        <div>
+            <h3>🍽 Quality Food</h3>
+            <p>Fresh ingredients and delicious recipes.</p>
+        </div>
+
+        <div>
+            <h3>👨‍🍳 Expert Chefs</h3>
+            <p>Experienced chefs create amazing dishes.</p>
+        </div>
+
+        <div>
+            <h3>⭐ Best Service</h3>
+            <p>Friendly service and comfortable dining.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <p class="heading">GET IN TOUCH</p>
+    <h2>Visit The Golden Plate</h2>
+
+    <div class="contact-container">
+        <div>
+            <h3>📍 Address</h3>
+            <p>Vijayawada, Andhra Pradesh, India</p>
+        </div>
+
+        <div>
+            <h3>📞 Phone</h3>
+            <p>+91 9876543210</p>
+        </div>
+
+        <div>
+            <h3>✉ Email</h3>
+            <p>royalrestaurant@gmail.com</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h2>THE GOLDEN PLATE</h2>
+    <p>Delicious Food | Golden Taste | Happy Moments</p>
+
+
+    <p class="copyright">
+        © 2026 The Golden Plate. All Rights Reserved.
+    </p>
+</footer>
+
+</body>
+</html>
